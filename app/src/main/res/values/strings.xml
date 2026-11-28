@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">WageLedger</string>
+    <string name="sign_in_title">Precision Labour &amp; Wage Ledger</string>
+    <string name="sign_in_subtitle">Track daily attendance, overtime hours, worker advances, and export monthly wage reports.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_attendance">Attendance</string>
+    <string name="nav_workers">Workers</string>
+    <string name="nav_payments">Payments</string>
+    <string name="nav_reports">Reports</string>
+    <string name="empty_workers_title">No workers added yet</string>
+    <string name="empty_workers_body">Add your first crew member with their daily and overtime rates to start logging attendance and wages.</string>
+    <string name="add_worker">Add Worker</string>
+    <string name="record_payment">Record Payment</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="settings_title">Ledger Settings</string>
+    <string name="retry">Retry</string>
+</resources>

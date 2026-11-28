@@ -1,0 +1,6 @@
+{
+  "name": "WageLedger",
+  "description": "Track daily and overtime labour attendance, manage worker payments and advances, and generate monthly wage reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

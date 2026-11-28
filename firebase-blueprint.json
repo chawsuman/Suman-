@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Employer ledger preferences including currency symbol, shift hours, and overtime multiplier.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "currencySymbol": { "type": "string", "description": "Display currency symbol (e.g. ₹, $)." },
+        "standardShiftHours": { "type": "integer", "description": "Standard shift duration in hours." },
+        "defaultOtMultiplier": { "type": "number", "description": "Default overtime hourly rate multiplier." },
+        "businessName": { "type": "string", "description": "Optional contractor or business name for reports." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "currencySymbol", "standardShiftHours", "defaultOtMultiplier", "createdAt", "updatedAt"]
+    },
+    "Worker": {
+      "title": "Worker",
+      "description": "A labourer or crew member with daily and overtime wage rates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "name": { "type": "string", "description": "Worker full name." },
+        "role": { "type": "string", "description": "Trade or job role (e.g. Mason, Helper)." },
+        "phone": { "type": "string", "description": "Optional phone number." },
+        "dailyRate": { "type": "number", "description": "Standard wage for one full work day." },
+        "overtimeHourlyRate": { "type": "number", "description": "Hourly wage rate for overtime work." },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"], "description": "Employment status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "name", "role", "dailyRate", "overtimeHourlyRate", "status", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance and overtime entry for a worker on a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "workerId": { "type": "string", "description": "Document ID of the worker." },
+        "workerName": { "type": "string", "description": "Denormalized worker name." },
+        "dateKey": { "type": "string", "description": "ISO date string YYYY-MM-DD." },
+        "monthKey": { "type": "string", "description": "Month key YYYY-MM for monthly reporting." },
+        "dayStatus": { "type": "string", "enum": ["PRESENT", "HALF_DAY", "ABSENT"], "description": "Daily attendance classification." },
+        "dayFraction": { "type": "number", "description": "1.0 for PRESENT, 0.5 for HALF_DAY, 0.0 for ABSENT." },
+        "overtimeHours": { "type": "number", "description": "Overtime hours worked on this date." },
+        "dailyRateSnapshot": { "type": "number", "description": "Daily rate snapshot at time of entry." },
+        "overtimeRateSnapshot": { "type": "number", "description": "Overtime hourly rate snapshot at time of entry." },
+        "earnedAmount": { "type": "number", "description": "Total earned wage for this day including overtime." },
+        "note": { "type": "string", "description": "Optional site or work note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "workerId", "workerName", "dateKey", "monthKey", "dayStatus", "dayFraction", "overtimeHours", "dailyRateSnapshot", "overtimeRateSnapshot", "earnedAmount", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Wage disbursement, advance, or bonus paid to a worker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "workerId": { "type": "string", "description": "Document ID of the worker." },
+        "workerName": { "type": "string", "description": "Denormalized worker name." },
+        "dateKey": { "type": "string", "description": "ISO payment date string YYYY-MM-DD." },
+        "monthKey": { "type": "string", "description": "Month key YYYY-MM for monthly reporting." },
+        "amount": { "type": "number", "description": "Amount paid." },
+        "paymentType": { "type": "string", "enum": ["WAGE", "ADVANCE", "BONUS"], "description": "Classification of payout." },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "OTHER"], "description": "Method of payment." },
+        "note": { "type": "string", "description": "Optional payment remark." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "workerId", "workerName", "dateKey", "monthKey", "amount", "paymentType", "paymentMethod", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Employer ledger preferences scoped to the authenticated user."
+    },
+    "/users/{userId}/workers/{workerId}": {
+      "schema": { "$ref": "#/entities/Worker" },
+      "description": "Workers managed by the authenticated user."
+    },
+    "/users/{userId}/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance and overtime logs for workers."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Wage payments and advances disbursed to workers."
+    }
+  }
+}
